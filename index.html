@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landing page for the Genesis study guide and infographic." />
+  <title>Genesis Guide Hub</title>
+  <style>
+    :root {
+      --bg: #ede3d1;
+      --ink: #201a15;
+      --muted: #6a5c4c;
+      --line: rgba(54, 39, 22, 0.12);
+      --panel: rgba(255, 251, 244, 0.82);
+      --olive: #5b6d42;
+      --olive-deep: #435130;
+      --clay: #a1663d;
+      --gold: #dbc08f;
+      --shadow: 0 24px 60px rgba(49, 31, 13, 0.14);
+      --display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --body: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(219,192,143,0.56), transparent 26%),
+        radial-gradient(circle at right 10% top 10%, rgba(91,109,66,0.16), transparent 22%),
+        linear-gradient(180deg, #e7d8bd 0%, var(--bg) 26%, #f8f3ea 100%);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.84), rgba(249,239,224,0.94));
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(161,102,61,0.26), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.68);
+      color: var(--olive);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: var(--display); margin: 0; }
+
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 5.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      max-width: 780px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 860px;
+      margin: 0 0 10px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.78);
+      color: var(--ink);
+      box-shadow: 0 10px 22px rgba(49, 31, 13, 0.08);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 22px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .card h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.66);
+    }
+
+    .mini h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .mini p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.62);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(54, 39, 22, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { padding: 16px; }
+      .grid, .mini-grid { grid-template-columns: 1fr; }
+      .hero, .card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Genesis Guide Hub</div>
+      <h1>One entrance for both versions</h1>
+      <p>This page gives you a clean front door to the Genesis material. Use the detailed guide when you want search, filters, and expandable study tables. Use the infographic when you want fast visual orientation and a simpler high-level read.</p>
+      <p>If you are opening this through the local server, this hub should be your default starting point.</p>
+      <div class="hero-links">
+        <a class="button primary" href="/genesis-visual-guide.html">Open detailed guide</a>
+        <a class="button" href="/genesis-visual-guide-infographic.html">Open infographic</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Detailed Guide</h2>
+        <div class="meta">
+          <span class="pill">Searchable</span>
+          <span class="pill">Filterable</span>
+          <span class="pill">Expandable sections</span>
+          <span class="pill">Saved state</span>
+        </div>
+        <p>This is the working study version. It is optimized for comparison, reference use, and returning to the same filter state later.</p>
+        <a class="button primary" href="/genesis-visual-guide.html">Go to detailed guide</a>
+      </article>
+
+      <article class="card">
+        <h2>Infographic Version</h2>
+        <div class="meta">
+          <span class="pill">Visual summary</span>
+          <span class="pill">Timeline</span>
+          <span class="pill">Figure cards</span>
+          <span class="pill">Fast scan</span>
+        </div>
+        <p>This is the orientation layer. It is optimized for quickly seeing the whole symbolic structure before moving into the full tables.</p>
+        <a class="button" href="/genesis-visual-guide-infographic.html">Go to infographic</a>
+      </article>
+    </section>
+
+    <section class="mini-grid">
+      <article class="mini">
+        <h3>Use this first</h3>
+        <p>Start here, decide whether you need the full interactive reference or the compressed visual overview, then continue from there.</p>
+      </article>
+      <article class="mini">
+        <h3>Local URLs</h3>
+        <p>Hub: <code>http://127.0.0.1:8008/</code></p>
+      </article>
+      <article class="mini">
+        <h3>Files on disk</h3>
+        <p><code>index.html</code>, <code>genesis-visual-guide.html</code>, and <code>genesis-visual-guide-infographic.html</code>.</p>
+      </article>
+    </section>
+
+    <section class="footer">
+      If you want this to become publicly shareable next, the right move is deployment. The landing page is now in place so that hosting later is straightforward.
+    </section>
+  </div>
+</body>
+</html>

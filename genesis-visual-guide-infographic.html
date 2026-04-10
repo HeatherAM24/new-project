@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Infographic-style Genesis visual guide with symbolic patterns, timelines, and figure comparison cards." />
+  <title>Genesis Visual Guide Infographic</title>
+  <style>
+    :root {
+      --bg: #efe5d3;
+      --ink: #201b16;
+      --muted: #65584a;
+      --sand: #f8f1e6;
+      --card: rgba(255, 251, 245, 0.84);
+      --line: rgba(57, 41, 24, 0.12);
+      --olive: #5b6d42;
+      --clay: #a06134;
+      --gold: #d7bc86;
+      --rose: #c98562;
+      --shadow: 0 20px 50px rgba(44, 27, 10, 0.13);
+      --display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --body: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(215,188,134,0.55), transparent 26%),
+        radial-gradient(circle at 85% 8%, rgba(91,109,66,0.14), transparent 22%),
+        linear-gradient(180deg, #e8d9bf 0%, var(--bg) 24%, #f7f2ea 100%);
+    }
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(249,239,222,0.94));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,133,98,0.34), transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+      color: var(--olive);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 { font-family: var(--display); margin: 0; }
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      line-height: .94;
+      letter-spacing: -.04em;
+      max-width: 900px;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 920px;
+      line-height: 1.75;
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 0 10px;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      color: var(--ink);
+      box-shadow: 0 10px 22px rgba(44, 27, 10, 0.08);
+    }
+    .button.primary {
+      background: linear-gradient(135deg, var(--olive), #415030);
+      color: #fff;
+      border-color: transparent;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    .overview {
+      grid-template-columns: 1.15fr .85fr;
+      margin-bottom: 18px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 22px;
+    }
+    .panel h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pill {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-card {
+      position: relative;
+      padding: 18px 16px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(245,236,223,0.96));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      min-height: 180px;
+    }
+    .flow-card small {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--clay);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .flow-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+    .flow-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: .95rem;
+      margin: 0;
+    }
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .figure-card {
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(248,240,228,0.96));
+      box-shadow: 0 14px 30px rgba(44, 27, 10, 0.08);
+    }
+    .figure-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+    .label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(215,188,134,0.35);
+      color: #6b4a1f;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .metric {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(57,41,24,0.08);
+    }
+    .metric strong {
+      display: block;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--olive);
+      margin-bottom: 4px;
+    }
+    .metric span {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: .93rem;
+    }
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(91,109,66,0.5), rgba(160,97,52,0.2));
+    }
+    .timeline-item {
+      position: relative;
+      margin-left: 44px;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,251,245,0.84);
+      box-shadow: 0 12px 24px rgba(44, 27, 10, 0.06);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--olive), var(--clay));
+      box-shadow: 0 0 0 6px rgba(255,248,238,0.95);
+    }
+    .timeline-item h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .table-wrap {
+      overflow: auto;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,251,245,0.88);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(57,41,24,0.08);
+      line-height: 1.6;
+    }
+    th {
+      background: linear-gradient(180deg, #fbf2e3, #f6ead7);
+      color: #453728;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    td { color: var(--muted); }
+    .footer {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.65);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    @media (max-width: 1200px) {
+      .overview, .figure-grid, .flow { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 800px) {
+      .wrap { padding: 16px; }
+      .overview, .figure-grid, .flow { grid-template-columns: 1fr; }
+      .hero { padding: 22px; }
+      .timeline-item { margin-left: 36px; }
+      table { min-width: 720px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .button { display: none; }
+      .hero, .panel, .table-wrap { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Infographic View</div>
+      <h1>Genesis as Formation, Not Just Sequence</h1>
+      <p>This companion page turns the same material into a more visual summary. It front-loads the symbolic grammar, the arc of the five major figures, and the practical formation logic so you can grasp the whole structure before drilling into the detailed tables.</p>
+      <p>The detailed interactive guide still exists. This page is the fast visual orientation layer.</p>
+      <div class="hero-links">
+        <a class="button primary" href="/genesis-visual-guide.html">Open detailed guide</a>
+        <a class="button" href="/genesis-visual-guide-infographic.html">Refresh infographic</a>
+      </div>
+    </section>
+
+    <section class="grid overview">
+      <div class="panel">
+        <h2>Main Symbolic Logic</h2>
+        <p>Human beings stand between heaven and earth. The mature human receives rightly, names truthfully, tends faithfully, protects what is vulnerable, and refuses betrayal. Genesis keeps showing what happens when this mediation holds and what happens when it collapses.</p>
+        <div class="pill-row">
+          <div class="pill">Heaven and earth</div>
+          <div class="pill">Receiving vs grasping</div>
+          <div class="pill">Truth vs concealment</div>
+          <div class="pill">Stewardship vs domination</div>
+          <div class="pill">Faithfulness vs betrayal</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>One-Line Frame</h2>
+        <p>Genesis is a training ground in how a person handles desire, speech, relationship, order, promise, and transformation.</p>
+        <div class="pill-row">
+          <div class="pill">Adam: do not grasp</div>
+          <div class="pill">Cain: guard the brother</div>
+          <div class="pill">Noah: build an ark</div>
+          <div class="pill">Abraham: trust the promise</div>
+          <div class="pill">Jacob: be renamed</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow">
+      <article class="flow-card">
+        <small>1</small>
+        <h3>Receive</h3>
+        <p>Reality begins as gift before it becomes project. Grasping is the first distortion.</p>
+      </article>
+      <article class="flow-card">
+        <small>2</small>
+        <h3>Name</h3>
+        <p>Speech either reveals truth or conceals it through blame, distortion, and self-justification.</p>
+      </article>
+      <article class="flow-card">
+        <small>3</small>
+        <h3>Tend</h3>
+        <p>Order survives when a person cultivates stable forms that can carry life through pressure.</p>
+      </article>
+      <article class="flow-card">
+        <small>4</small>
+        <h3>Protect</h3>
+        <p>The vulnerable, the entrusted, and the covenantal must be actively guarded or they are lost.</p>
+      </article>
+      <article class="flow-card">
+        <small>5</small>
+        <h3>Remain Faithful</h3>
+        <p>Maturity is staying aligned under cost, delay, confusion, and struggle.</p>
+      </article>
+    </section>
+
+    <section class="figure-grid">
+      <article class="figure-card">
+        <div class="label">Adam & Eve</div>
+        <h3>False Ascent</h3>
+        <div class="metric"><strong>Main danger</strong><span>Grasping at wisdom outside obedience.</span></div>
+        <div class="metric"><strong>Result</strong><span>Shame, hiding, blame, exile.</span></div>
+        <div class="metric"><strong>Practice</strong><span>Receive what is given before reaching for control.</span></div>
+      </article>
+      <article class="figure-card">
+        <div class="label">Cain & Abel</div>
+        <h3>Brotherhood Under Envy</h3>
+        <div class="metric"><strong>Main danger</strong><span>Resentment turning the brother into a rival.</span></div>
+        <div class="metric"><strong>Result</strong><span>Violence, curse, wandering.</span></div>
+        <div class="metric"><strong>Practice</strong><span>Tell the truth about hurt before it hardens.</span></div>
+      </article>
+      <article class="figure-card">
+        <div class="label">Noah</div>
+        <h3>Ark Against Chaos</h3>
+        <div class="metric"><strong>Main danger</strong><span>Dissolution through corruption and overwhelm.</span></div>
+        <div class="metric"><strong>Result</strong><span>Preservation through ordered obedience.</span></div>
+        <div class="metric"><strong>Practice</strong><span>Build stable forms before the flood reaches you.</span></div>
+      </article>
+      <article class="figure-card">
+        <div class="label">Abraham</div>
+        <h3>Promise in Barren Ground</h3>
+        <div class="metric"><strong>Main danger</strong><span>Impatience and self-manufacture.</span></div>
+        <div class="metric"><strong>Result</strong><span>Covenantal identity through trust and hospitality.</span></div>
+        <div class="metric"><strong>Practice</strong><span>Tend the promise before the outcome is visible.</span></div>
+      </article>
+      <article class="figure-card">
+        <div class="label">Jacob</div>
+        <h3>Broken Into Blessing</h3>
+        <div class="metric"><strong>Main danger</strong><span>Securing blessing by cunning and manipulation.</span></div>
+        <div class="metric"><strong>Result</strong><span>Transformation through struggle, wound, and truth.</span></div>
+        <div class="metric"><strong>Practice</strong><span>Let the struggle rename you instead of hardening you.</span></div>
+      </article>
+    </section>
+
+    <section class="panel timeline">
+      <article class="timeline-item">
+        <h3>Creation and Fall</h3>
+        <p>The human calling appears as mediation between heaven and earth. Disorder enters when gift becomes seized possession and truth gives way to concealment.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>Fractured Brotherhood</h3>
+        <p>The fall expands socially. Envy turns relationship into rivalry, and the question of responsibility for the brother becomes central.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>Chaos and Preservation</h3>
+        <p>Noah shows that order is not automatic. It must be built, bounded, and carried through waters that undo the world.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>Promise and Delay</h3>
+        <p>Abraham shifts the emphasis from emergency preservation to patient trust. The future is received through fidelity before it is possessed.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>Transformation Through Struggle</h3>
+        <p>Jacob brings the pattern inward. The grasping self must become the truthful self, even if that transformation leaves a limp.</p>
+      </article>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Figure</th>
+            <th>Polarity</th>
+            <th>Mediator</th>
+            <th>Main Distortion</th>
+            <th>Faithful Form</th>
+            <th>Memory Cue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Adam & Eve</td>
+            <td>Command / desire</td>
+            <td>Tree</td>
+            <td>False ascent through grasping</td>
+            <td>Truthful receptivity</td>
+            <td>Receive, don't grasp</td>
+          </tr>
+          <tr>
+            <td>Cain & Abel</td>
+            <td>Brother / brother</td>
+            <td>Sacrifice</td>
+            <td>Resentment into violence</td>
+            <td>Brother-keeping</td>
+            <td>Guard your brother</td>
+          </tr>
+          <tr>
+            <td>Noah</td>
+            <td>Order / flood</td>
+            <td>Ark</td>
+            <td>Corruption and dissolution</td>
+            <td>Preserving order</td>
+            <td>Build an ark</td>
+          </tr>
+          <tr>
+            <td>Abraham</td>
+            <td>Promise / barrenness</td>
+            <td>Altar, tent, hospitality</td>
+            <td>Impatience and self-manufacture</td>
+            <td>Trust and hospitality</td>
+            <td>Trust the promise</td>
+          </tr>
+          <tr>
+            <td>Jacob</td>
+            <td>Grasping / blessing</td>
+            <td>Ladder, wound</td>
+            <td>Manipulation and divided identity</td>
+            <td>Transformed perseverance</td>
+            <td>Be renamed through struggle</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="footer">
+      Use this page as the visual orientation layer and the detailed guide for search, filters, and the full study tables. If you want a public share link next, that requires deployment outside this machine.
+    </section>
+  </div>
+</body>
+</html>
