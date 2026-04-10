@@ -3,8 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page for the Genesis study guide and infographic." />
   <title>Genesis Guide Hub</title>
+  <meta name="description" content="A public hub for the Genesis Visual Guide: open the full interactive study tool or the faster infographic summary." />
+  <meta name="keywords" content="Genesis, Bible study, visual guide, infographic, symbolic reading, Pageau, theology" />
+  <meta name="author" content="HeatherAM24" />
+  <meta name="theme-color" content="#ede3d1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Genesis Guide Hub" />
+  <meta property="og:description" content="Open the full interactive Genesis study guide or the condensed infographic summary." />
+  <meta property="og:url" content="https://heatheram24.github.io/new-project/" />
+  <meta property="og:site_name" content="Genesis Guide Hub" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Genesis Guide Hub" />
+  <meta name="twitter:description" content="A polished public front door to the Genesis study guide and infographic." />
+  <link rel="canonical" href="https://heatheram24.github.io/new-project/" />
+  <script>
+    window.SITE_CONFIG = {
+      siteUrl: "https://heatheram24.github.io/new-project/",
+      customDomain: "",
+      googleAnalyticsId: ""
+    };
+  </script>
+  <script>
+    (function () {
+      if (!window.SITE_CONFIG || !window.SITE_CONFIG.googleAnalyticsId) return;
+      const id = window.SITE_CONFIG.googleAnalyticsId;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", id);
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Genesis Guide Hub",
+      "url": "https://heatheram24.github.io/new-project/",
+      "description": "A public hub for the Genesis Visual Guide and infographic summary."
+    }
+  </script>
   <style>
     :root {
       --bg: #ede3d1;
@@ -172,6 +215,33 @@
       margin-top: 18px;
     }
 
+    .spotlight {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(219,192,143,0.32);
+      color: #6d4e24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
     .mini {
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -211,7 +281,7 @@
 
     @media (max-width: 900px) {
       .wrap { padding: 16px; }
-      .grid, .mini-grid { grid-template-columns: 1fr; }
+      .grid, .mini-grid, .spotlight { grid-template-columns: 1fr; }
       .hero, .card { padding: 22px; }
     }
   </style>
@@ -220,13 +290,30 @@
   <div class="wrap">
     <section class="hero">
       <div class="eyebrow">Genesis Guide Hub</div>
-      <h1>One entrance for both versions</h1>
-      <p>This page gives you a clean front door to the Genesis material. Use the detailed guide when you want search, filters, and expandable study tables. Use the infographic when you want fast visual orientation and a simpler high-level read.</p>
-      <p>If you are opening this through the local server, this hub should be your default starting point.</p>
+      <h1>One strong front door for the whole Genesis project</h1>
+      <p>This hub separates two different jobs clearly. The detailed guide is for study, comparison, filtering, and returning to specific themes. The infographic is for fast orientation when you want the full symbolic arc in one visual pass.</p>
+      <p>The goal is not just to host the material, but to make it easier to enter, understand, and reuse publicly.</p>
       <div class="hero-links">
-        <a class="button primary" href="/genesis-visual-guide.html">Open detailed guide</a>
-        <a class="button" href="/genesis-visual-guide-infographic.html">Open infographic</a>
+        <a class="button primary" href="./genesis-visual-guide.html">Open detailed guide</a>
+        <a class="button" href="./genesis-visual-guide-infographic.html">Open infographic</a>
       </div>
+    </section>
+
+    <section class="spotlight">
+      <article class="card">
+        <div class="kicker">Best Starting Point</div>
+        <h2>Choose the right mode</h2>
+        <ul class="list">
+          <li>Use the detailed guide when you need search, filters, expandable sections, and the full reference tables.</li>
+          <li>Use the infographic when you need a visual synthesis of the figures, movements, and symbolic grammar.</li>
+          <li>Use this hub when you want one shareable URL that explains both clearly.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="kicker">Public Site</div>
+        <h2>Built for sharing</h2>
+        <p>This site now has the structure expected of a public static site: a homepage, share metadata, robots, sitemap, and a custom 404 page. The remaining infrastructure task is binding a custom domain.</p>
+      </article>
     </section>
 
     <section class="grid">
@@ -239,7 +326,7 @@
           <span class="pill">Saved state</span>
         </div>
         <p>This is the working study version. It is optimized for comparison, reference use, and returning to the same filter state later.</p>
-        <a class="button primary" href="/genesis-visual-guide.html">Go to detailed guide</a>
+        <a class="button primary" href="./genesis-visual-guide.html">Go to detailed guide</a>
       </article>
 
       <article class="card">
@@ -251,7 +338,7 @@
           <span class="pill">Fast scan</span>
         </div>
         <p>This is the orientation layer. It is optimized for quickly seeing the whole symbolic structure before moving into the full tables.</p>
-        <a class="button" href="/genesis-visual-guide-infographic.html">Go to infographic</a>
+        <a class="button" href="./genesis-visual-guide-infographic.html">Go to infographic</a>
       </article>
     </section>
 
@@ -271,7 +358,7 @@
     </section>
 
     <section class="footer">
-      If you want this to become publicly shareable next, the right move is deployment. The landing page is now in place so that hosting later is straightforward.
+      Custom domain and analytics are both prepared structurally. To finish the domain binding, I need the exact hostname you want to use, for example <code>genesis.example.com</code> or <code>www.example.com</code>.
     </section>
   </div>
 </body>

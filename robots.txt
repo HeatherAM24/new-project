@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heatheram24.github.io/new-project/sitemap.xml
